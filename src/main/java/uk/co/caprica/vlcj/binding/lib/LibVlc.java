@@ -216,6 +216,28 @@ public final class LibVlc {
     public static native void libvlc_set_app_id(libvlc_instance_t p_instance, String id, String version, String icon);
 
     /**
+     * Adds an HTTP bearer token for an origin for the lifetime of p_instance.
+     *
+     * The token replaces, scope by scope, any token previously added for the
+     * same origin and realm. A NULL realm matches any realm and an empty scope
+     * list matches any scope, so a token added with neither replaces all tokens
+     * of the origin.
+     *
+     * Basic credentials take precedence over the token if both are available.
+     *
+     * @param p_instance LibVLC instance
+     * @param origin HTTPS origin URL, e.g. "https://api.example.com:8443"
+     * @param realm realm the token is valid for, or NULL
+     * @param scopes scope_count non-NULL scopes granted to the token, or NULL if scope_count is 0
+     * @param scope_count number of scopes
+     * @param token bearer token, or NULL to remove the matching tokens
+     *
+     * @return 0 on success, -1 on error
+     * @since LibVLC 4.0.0 or later
+     */
+    public static native int libvlc_add_http_auth_token(libvlc_instance_t p_instance, String origin, String realm, StringArray scopes, size_t scope_count, String token);
+
+    /**
      * Retrieve libvlc version. Example: "1.1.0-git The Luggage"
      *
      * @return a string containing the libvlc version
